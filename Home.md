@@ -1,8 +1,8 @@
-# TeaTime Hackathon 2016 チュートリアルページ
+# TeaTime Hackathon 2016 チュートリアルWiki
 
 このWikiでは
 
-1. 基本的な電子回路の知1. 識
+1. 電子回路の知識
 2. Arduinoの使い方
 3. Groveスターターキットの使い方
 
