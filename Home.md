@@ -1,9 +1,10 @@
 # TeaTime Hackathon 2016 Arduinoチュートリアルページ
 
-> このWikiページでは，
-- 基本的な電子回路の知識
-- Arduinoの使い方
-- Groveスターターキットの使い方
+> このWikiページでは
+1. 基本的な電子回路の知識
+2. Arduinoの使い方
+3. Groveスターターキットの使い方
+
 についてまとめます。このWikiは東大女子限定ハッカソン「TeatimeHackathon 2016」の講習会のために作成されました。 質問・誤りなどがあればJotaro (@JotaroUT) まで。
 
 
