@@ -1,6 +1,6 @@
 # TeaTime Hackathon 2016 Arduinoチュートリアルページ
 
-> このWikiページでは
+このWikiページでは
 1. 基本的な電子回路の知識
 2. Arduinoの使い方
 3. Groveスターターキットの使い方
