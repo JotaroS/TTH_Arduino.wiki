@@ -127,7 +127,29 @@ void draw(){
 ちなみに
 > //
 
-から始まる行がありますが、これはコメントと言って、実際には何もしません。ただ単純に読む人間がわかりやすいように書いているものです。
+から始まる行がありますが、これはコメントと言ってその行がまるごと何もしないことを表しています。実際には何もしません。ただ単純に読む人間がわかりやすいように書いているものです。
+
+また、単語とカッコの間や単語と単語の間にある半角スペースや改行は、入れても入れなくても、何個入れても同じ動きになります。だから、
+
+```
+void   setup()    {
+// initialize the digital pin as an output.
+// Pin 13 has an LED connected on most Arduino boards:
+pinMode(13, OUTPUT);pinMode(12, OUTPUT);}
+
+
+void loop(){
+digitalWrite(13, HIGH);   // set the LED on
+digitalWrite(12, LOW);     delay(100);              // wait for a second
+digitalWrite(13, LOW);    // set the LED off
+
+
+
+digitalWrite(12, HIGH);
+delay(100);              // wait for a second
+}
+```
+などとしても動きます。命令を1行にして、すごく簡単な例を作ってやってみれば何がだめで何が大丈夫かわかります。
 
 その他の行は、関数というもので、名前からなんとなく想像できる動きをしてくれます。詳細は1つ2つググれば類推できるようになります。このWikiの後ろにもなんとなく説明されています。
 
