@@ -13,7 +13,6 @@ Processingを応用すると [2015.eeic.jp](http://2015.eeic.jp/exhibition.html)
 Processingを利用するためには、そのための開発環境をPCにインストールする必要があります。
 以下のリンクアクセスから自分のOS（Windows, Mac）に合わせたインストーラをダウンロードして実行しましょう。（寄付をするか聞かれますが、どちらでも問題ないです。）
 > https://processing.org/download/
-> https://liginc.co.jp/186614
 
 にアクセスして、
 
@@ -38,10 +37,12 @@ Processingを利用するためには、そのための開発環境をPCにイ�
     }
 
 draw()というのはArduinoのloop()と同じです。
+RGBがわからない場合はググってください。  
 左上の再生ボタンをクリック（実行）すると青い円があるウィンドウが表示されます。
 次はウィンドウを消してみたあと、プログラムの数字をいろいろ変えてみてもう一度実行してみましょう。
 座標を指定することで簡単に図形描画ができることがわかると思います。
 もっといろいろやってみたい人はググって下さい。
+> https://liginc.co.jp/186614
 
 ## ProcessingとAruduinoの連携
 ProcessingとArduinoはシリアル通信という方法で通信することが出来ます。ProcessingからArduinoに
