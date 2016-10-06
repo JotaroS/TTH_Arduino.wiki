@@ -43,3 +43,4 @@ draw()というのはArduinoのloop()と同じです。
 もっといろいろやってみたい人はググって下さい。
 
 ## ProcessingとAruduinoの連携
+ProcessingとArduinoはシリアル通信という方法で通信することが出来ます。ProcessingからArduinoに
