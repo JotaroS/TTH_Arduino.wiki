@@ -13,6 +13,7 @@ Processingを応用すると [2015.eeic.jp](http://2015.eeic.jp/exhibition.html)
 Processingを利用するためには、そのための開発環境をPCにインストールする必要があります。
 以下のリンクアクセスから自分のOS（Windows, Mac）に合わせたインストーラをダウンロードして実行しましょう。（寄付をするか聞かれますが、どちらでも問題ないです。）
 > https://processing.org/download/
+> https://liginc.co.jp/186614
 
 にアクセスして、
 
