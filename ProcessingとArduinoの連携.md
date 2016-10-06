@@ -24,7 +24,7 @@ Processingを利用するためには、そのための開発環境をPCにイ�
 
 ## Processing入門
 ここからはProcessingを使って簡単な描画をしてみます。まず下のコードをProcessing IDEにコピーしてみましょう。
-```
+```processing
 void setup(){
     size(400, 400); //ウィンドウのサイズ (横, 縦)[単位はpx]
     background(255,255,255); //背景の色 (R:赤,G:緑,B:青)[0~255の範囲]
@@ -54,7 +54,7 @@ ArduinoとPC間の通信でよく使われる通信方式です。詳しくは�
 
 ### Arduino から Processing にセンサの情報を送信
 * Grooveの照度センサをGrooveシールドのA1端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
-```
+```arduino
 //この変数にセンサの値が格納されます．
 //今回は1 byteずつデータを送信するので(unsigned char)という1 byte(0~255の間の数値を格納できる)の型にしました。
 unsigned char sensorvalue = 0;
@@ -81,7 +81,7 @@ void loop() {
 ```
 * Arduino IDEの「ツール」タブを開き、「ポート：xxxx(Arduino/Genuino Pro)」となっている部分のxxxxを確認する。
 * 以下のプログラムをProcessingに書き込み、実行する（プログラム中のxxxxには手順2で確認したものを入れる）
-```
+```processing
 // とりあえず入れることでシリアル通信周りの関数を使えるようになります。
 import processing.serial.*;
 
