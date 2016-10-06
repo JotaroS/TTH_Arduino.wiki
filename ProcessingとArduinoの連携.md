@@ -48,7 +48,7 @@ RGBがわからない場合はググってください。
 Processing と Arduino はシリアル通信という方法で通信することが出来ます。本章は Processing から Arduino にデータを送る場合と Arduino から Processing にデータを送る場合のチュートリアルです。
 
 ### シリアル通信
-ArduinoとPC間の通信でよく使われる通信方式です。詳しくは以下とかにありますが、使う分には全く知らなくて大丈夫です。
+ArduinoとPC間の通信でよく使われる通信方式です。詳しくは以下とかにありますが、使う分には全く知らなくて大丈夫です。（筆者も正直知りません）
 
 > [シリアル通信（Wikipedia）](https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%AB%E9%80%9A%E4%BF%A1)
 
@@ -56,39 +56,57 @@ ArduinoとPC間の通信でよく使われる通信方式です。詳しくは�
 * Grooveの照度センサをGrooveシールドのA1端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
 ```
 //この変数にセンサの値が格納されます．
+//今回は1 byteずつデータを送信するので(unsigned char)という1 byte(0~255の間の数値を格納できる)の型にしました。
 unsigned char sensorvalue = 0;
 
 void setup() {
-  Serial.begin(9600);
+  Serial.begin(9600); //シリアル通信の通信速度の指定。Processing側と合わせる必要があります。
 }
 
 void loop() {
+  //analogReadは(0~1023)の間の数値を返すので、sensorvalueの型に合わせるために4で割る
   sensorvalue = analogRead(A0)/4;
+  //シリアル通信でsensorvalueの値を送る。
   Serial.write(sensorvalue);
+  //値を送りすぎると上手く行かないので遅らせる。
   delay(100);
 }
 ```
 * Arduino IDEの「ツール」タブを開き、「ポート：xxxx(Arduino/Genuino Pro)」となっている部分のxxxxを確認する。
 * 以下のプログラムをProcessingに書き込み、実行する（プログラム中のxxxxには手順2で確認したものを入れる）
 ```
+// とりあえず入れることでシリアル通信周りの関数を使えるようになります。
 import processing.serial.*;
+
+// シリアル通信のポートに名前を付けます
 Serial myPort;
 
-int r;
+// Arduinoから送られる値を入れるための変数。今回は円の半径として使うのでradiusと名付けました
+int radius;
 
 void setup() {
   size(400, 400);
   background(255);
-  myPort = new Serial(this, "COM4", 9600);
+
+  //シリアル通信を開始します。最後の値はArduinoに書き込んだものと合わせましょう
+  //（プログラム中のxxxxには手順2で確認したものを入れる）
+  myPort = new Serial(this, "xxxx", 9600);
 }
 
 void draw() {
   noStroke();
-  r = myPort.read();
-  if (r != -1) {
+
+  //Arduinoから送られてきた値を変数radiusに格納します。何も送られてきていないときは-1が入ります
+  radius = myPort.read();
+
+  //何も送られていない場合に中身を実行しないようにif文を書きます
+  if (radius != -1) {
+    //画面を更新するために一度画面を真っ白に戻します
     background(255);
+
+    //Arduinoから得られた値をもとに円を描き直します
     fill(0,0,255);
-    ellipse(200, 200, r*1.5, r*1.5); //hogehoghe
+    ellipse(200, 200, radius*1.5, radius*1.5); //hogehoghe
   }
 }
 ```
