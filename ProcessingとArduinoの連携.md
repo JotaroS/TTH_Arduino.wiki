@@ -44,8 +44,13 @@ RGBがわからない場合はググってください。
 もっといろいろやってみたい人はググって下さい。
 > https://liginc.co.jp/186614
 
-## ProcessingとAruduinoの連携
-ProcessingとArduinoはシリアル通信という方法で通信することが出来ます。ProcessingからArduinoにデータを送る場合とArduinoからProcessingにデータを送る場合のチュートリアルです。
+## ProcessingとArduinoの連携（シリアル通信）
+Processing と Arduino はシリアル通信という方法で通信することが出来ます。本章は Processing から Arduino にデータを送る場合と Arduino から Processing にデータを送る場合のチュートリアルです。
+
+### シリアル通信
+ArduinoとPC間の通信でよく使われる通信方式です。詳しくは以下とかにありますが、使う分には全く知らなくて大丈夫です。
+
+> [シリアル通信（Wikipedia）](https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%AB%E9%80%9A%E4%BF%A1)
 
 ### Arduino から Processing にセンサの情報を送信
 * Grooveの照度センサをGrooveシールドのA1端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
