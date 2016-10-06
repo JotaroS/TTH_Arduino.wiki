@@ -48,4 +48,25 @@ RGBがわからない場合はググってください。
 ProcessingとArduinoはシリアル通信という方法で通信することが出来ます。ProcessingからArduinoにデータを送る場合とArduinoからProcessingにデータを送る場合のチュートリアルです。
 
 ### Arduino → Processing
-[Light_Sensor.ino](https://github.com/JotaroS/TTH_Arduino/blob/master/arduino/Light_Sensor/Light_Sensor.ino#L9)
+1. Grooveの照度センサをArduinoのA1端子に差し込み、Arduino IDEから[Light_Sensor.ino](https://github.com/JotaroS/TTH_Arduino/blob/master/arduino/Light_Sensor/Light_Sensor.ino#L9) をArduinoに書き込む。
+1. Arduino IDEの「ツール」タブを開き、「ポート：xxxx(Arduino/Genuino Pro)」となっている部分のxxxxを確認する。
+1. 以下のプログラムを
+    import processing.serial.*;
+    Serial myPort;
+
+    int r;
+
+    void setup() {
+        size(400, 400);
+        background(255);
+        myPort = new Serial(this, "COM4", 9600);
+    }
+    void draw() {
+        noStroke();
+        r = myPort.read();
+        if (r != -1) {
+            background(255);
+            fill(0,0,255);
+            ellipse(200, 200, r*1.5, r*1.5);
+        }
+    }
