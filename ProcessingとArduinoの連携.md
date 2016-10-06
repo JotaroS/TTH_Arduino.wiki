@@ -51,6 +51,7 @@ ProcessingとArduinoはシリアル通信という方法で通信することが
 1. Grooveの照度センサをArduinoのA1端子に差し込み、Arduino IDEから[Light_Sensor.ino](https://github.com/JotaroS/TTH_Arduino/blob/master/arduino/Light_Sensor/Light_Sensor.ino#L9) をArduinoに書き込む。
 1. Arduino IDEの「ツール」タブを開き、「ポート：xxxx(Arduino/Genuino Pro)」となっている部分のxxxxを確認する。
 1. 以下のプログラムを
+
     import processing.serial.*;
     Serial myPort;
 
