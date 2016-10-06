@@ -52,22 +52,26 @@ ProcessingとArduinoはシリアル通信という方法で通信することが
 1. Arduino IDEの「ツール」タブを開き、「ポート：xxxx(Arduino/Genuino Pro)」となっている部分のxxxxを確認する。
 1. 以下のプログラムを
 
-    import processing.serial.*;
-    Serial myPort;
+```
+import processing.serial.*;
 
-    int r;
+Serial myPort;
 
-    void setup() {
-        size(400, 400);
-        background(255);
-        myPort = new Serial(this, "COM4", 9600);
-    }
-    void draw() {
-        noStroke();
-        r = myPort.read();
-        if (r != -1) {
-            background(255);
-            fill(0,0,255);
-            ellipse(200, 200, r*1.5, r*1.5);
-        }
-    }
+int r;
+
+void setup() {
+  size(400, 400);
+  background(255);
+  myPort = new Serial(this, "COM4", 9600);
+}
+
+void draw() {
+  noStroke();
+  r = myPort.read();
+  if (r != -1) {
+    background(255);
+    fill(0,0,255);
+    ellipse(200, 200, r*1.5, r*1.5); //hogehoghe
+  }
+}
+```
