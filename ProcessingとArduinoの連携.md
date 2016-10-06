@@ -60,7 +60,7 @@ ArduinoとPC間の通信でよく使われる通信方式です。詳しくは�
 > [シリアル通信（Wikipedia）](https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%AB%E9%80%9A%E4%BF%A1)
 
 ### Arduino から Processing にセンサの情報を送信
-* Grooveの照度センサをGrooveシールドのA1端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
+* Groveの照度センサをGroveシールドのA1端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
 ```arduino
 //この変数にセンサの値が格納されます．
 //今回は1 byteずつデータを送信するので(unsigned char)という1 byte(0~255の間の数値を格納できる)の型にしました。
