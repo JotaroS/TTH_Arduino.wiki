@@ -48,4 +48,4 @@ RGBがわからない場合はググってください。
 ProcessingとArduinoはシリアル通信という方法で通信することが出来ます。ProcessingからArduinoにデータを送る場合とArduinoからProcessingにデータを送る場合のチュートリアルです。
 
 ### Arduino → Processing
-[Light_Sensor.ino](TTH_Arduino/arduino/Light_Sensor/Light_Sensor.ino)
+[Light_Sensor.ino](https://github.com/JotaroS/TTH_Arduino/blob/master/arduino/Light_Sensor/Light_Sensor.ino#L9)
