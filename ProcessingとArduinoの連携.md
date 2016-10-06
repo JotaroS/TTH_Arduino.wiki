@@ -45,4 +45,6 @@ RGBがわからない場合はググってください。
 > https://liginc.co.jp/186614
 
 ## ProcessingとAruduinoの連携
-ProcessingとArduinoはシリアル通信という方法で通信することが出来ます。ProcessingからArduinoに
+ProcessingとArduinoはシリアル通信という方法で通信することが出来ます。ProcessingからArduinoにデータを送る場合とArduinoからProcessingにデータを送る場合のチュートリアルです。
+
+### Processing → Arduino
