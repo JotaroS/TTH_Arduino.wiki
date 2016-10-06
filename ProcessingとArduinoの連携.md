@@ -60,16 +60,23 @@ ArduinoとPC間の通信でよく使われる通信方式です。詳しくは�
 unsigned char sensorvalue = 0;
 
 void setup() {
-  Serial.begin(9600); //シリアル通信の通信速度の指定。Processing側と合わせる必要があります。
+
+  //シリアル通信の通信速度の指定。Processing側と合わせる必要があります
+  Serial.begin(9600);
+
 }
 
 void loop() {
+
   //analogReadは(0~1023)の間の数値を返すので、sensorvalueの型に合わせるために4で割る
   sensorvalue = analogRead(A0)/4;
+
   //シリアル通信でsensorvalueの値を送る。
   Serial.write(sensorvalue);
+
   //値を送りすぎると上手く行かないので遅らせる。
   delay(100);
+
 }
 ```
 * Arduino IDEの「ツール」タブを開き、「ポート：xxxx(Arduino/Genuino Pro)」となっている部分のxxxxを確認する。
@@ -91,6 +98,7 @@ void setup() {
   //シリアル通信を開始します。最後の値はArduinoに書き込んだものと合わせましょう
   //（プログラム中のxxxxには手順2で確認したものを入れる）
   myPort = new Serial(this, "xxxx", 9600);
+
 }
 
 void draw() {
@@ -101,12 +109,14 @@ void draw() {
 
   //何も送られていない場合に中身を実行しないようにif文を書きます
   if (radius != -1) {
+
     //画面を更新するために一度画面を真っ白に戻します
     background(255);
 
     //Arduinoから得られた値をもとに円を描き直します
     fill(0,0,255);
     ellipse(200, 200, radius*1.5, radius*1.5); //hogehoghe
+
   }
 }
 ```
