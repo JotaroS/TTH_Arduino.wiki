@@ -1,5 +1,3 @@
-# Processing-Arduino連携
-
 ### Processingとは
 Processingとは、電子アートやビジュアルデザインのためのプログラミング言語とその総合開発環境を指しており、以下のような特徴があります。
 
