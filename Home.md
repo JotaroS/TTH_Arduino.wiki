@@ -1,4 +1,4 @@
-# TeaTime Hackathon 2016 チュートリアルWiki
+# Teatime Hackathon 2016 チュートリアルWiki
 
 このWikiは、東大女子限定ハッカソン「TeatimeHackathon 2016」の講習会のために作成されました。内容は、
 
