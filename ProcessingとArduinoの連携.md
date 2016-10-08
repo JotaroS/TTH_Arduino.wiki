@@ -135,10 +135,14 @@ void draw() {
 画面をクリックしたらLEDが光るプログラムを作ります  
 
 手順
-* Groveの照度センサをGroveシールドのD4端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
+* GroveのLEDモジュールををGroveシールドのD4端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
 ```arduino
 void setup() {
+
+  //シリアル通信の通信速度の指定。Processing側と合わせる必要があります
   Serial.begin(9600);
+
+  //LEDを入れたピンを出力モードに指定します
   pinMode(4, OUTPUT);
 }
 
@@ -166,10 +170,16 @@ void loop() {
 * Arduino IDEの「ツール」タブを開き、「ポート：xxxx(Arduino/Genuino Pro)」となっている部分のxxxxを確認する。
 * 以下のプログラムをProcessingに書き込み、実行する（プログラム中のxxxxには手順2で確認したものを入れる）
 ```processing
+
+// とりあえず入れることでシリアル通信周りの関数を使えるようになります。
 import processing.serial.*;
+
+// シリアル通信のポートに名前を付けます
+Serial myPort;
+
+// LEDの状態を保存する変数を定義します
 char flag = 'f';
 
-Serial myPort;
 
 void setup() {
   size(400, 400);
