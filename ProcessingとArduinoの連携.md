@@ -130,3 +130,68 @@ void draw() {
   }
 }
 ```
+
+### Processing から Arduino にセンサの情報を送信
+画面をクリックしたらLEDが光るプログラムを作ります  
+
+手順
+* Groveの照度センサをGroveシールドのD4端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
+```arduino
+void setup() {
+  Serial.begin(9600);
+  pinMode(4, OUTPUT);
+}
+
+void loop() {
+
+  // シリアル通信でデータが送られてくるまで待つ。
+  if (Serial.available() > 0) {
+
+    // 一文字分データを取り出す。
+    char c = Serial.read();
+
+    // nが送られてきたらLEDを点灯させる。
+    if (c == 'n') {
+      digitalWrite(4, HIGH);
+    }
+
+    // fが送られてきたらLEDを消灯させる。
+    else if (c == 'f') {
+      digitalWrite(4, LOW);
+    }
+  }
+}
+```
+
+* Arduino IDEの「ツール」タブを開き、「ポート：xxxx(Arduino/Genuino Pro)」となっている部分のxxxxを確認する。
+* 以下のプログラムをProcessingに書き込み、実行する（プログラム中のxxxxには手順2で確認したものを入れる）
+```processing
+import processing.serial.*;
+char flag = 'f';
+
+Serial myPort;
+
+void setup() {
+  size(400, 400);
+  background(255);
+  myPort = new Serial(this, "COM4", 9600);
+}
+
+void draw() {
+  if (flag == 'n') {
+    background(255);
+  } else {
+    background(0);
+  }
+}
+
+void mousePressed() {
+  if (flag == 'n') {
+    flag = 'f';
+    myPort.write(flag);
+  } else {
+    flag = 'n';
+    myPort.write(flag);
+  }
+}
+```
