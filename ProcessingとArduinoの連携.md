@@ -60,6 +60,9 @@ ArduinoとPC間の通信でよく使われる通信方式です。詳しくは�
 > [シリアル通信（Wikipedia）](https://ja.wikipedia.org/wiki/%E3%82%B7%E3%83%AA%E3%82%A2%E3%83%AB%E9%80%9A%E4%BF%A1)
 
 ### Arduino から Processing にセンサの情報を送信
+手をかざしたら画面の中の円の大きさが変わるアプリを作ります  
+<img width="400" src="https://cloud.githubusercontent.com/assets/22557038/19158827/2b830da0-8c25-11e6-9231-64055a4e4922.png">  
+手順
 * Groveの照度センサをGroveシールドのA1端子に差し込み、Arduino IDEから以下のプログラムをArduinoに書き込む。
 ```arduino
 //この変数にセンサの値が格納されます．
@@ -127,4 +130,3 @@ void draw() {
   }
 }
 ```
-![arduino-processing](https://cloud.githubusercontent.com/assets/22557038/19158827/2b830da0-8c25-11e6-9231-64055a4e4922.png)
