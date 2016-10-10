@@ -52,8 +52,8 @@ RGBがわからない場合はググってください。
 > https://liginc.co.jp/186614
 
 ## ProcessingとArduinoの連携（シリアル通信）
-Processing と Arduino はシリアル通信という方法で通信することが出来ます。本章は Processing から Arduino にデータを送る場合と Arduino から Processing にデータを送る場合のチュートリアルです。
-
+Processing と Arduino はシリアル通信という方法で通信することが出来ます。本章は Processing から Arduino にデータを送る場合と Arduino から Processing にデータを送る場合のチュートリアルです。  
+発展的な内容ですが、二つ以上のデータを送りたい場合とかは[ここ](http://qiita.com/JotaroS/items/65d19e0e54a88c9d2be9)を参考しても面白いかもしれません。  
 ### シリアル通信
 ArduinoとPC間の通信でよく使われる通信方式です。詳しくは以下とかにありますが、使う分には全く知らなくて大丈夫です。（筆者も正直知りません）
 
@@ -205,3 +205,4 @@ void mousePressed() {
   }
 }
 ```
+
