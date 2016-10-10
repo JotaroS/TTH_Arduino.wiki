@@ -184,7 +184,7 @@ char flag = 'f';
 void setup() {
   size(400, 400);
   background(255);
-  myPort = new Serial(this, "COM4", 9600);
+  myPort = new Serial(this, "xxxx", 9600);
 }
 
 void draw() {
